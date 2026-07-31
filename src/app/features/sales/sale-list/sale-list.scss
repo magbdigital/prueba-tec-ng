@@ -1,0 +1,122 @@
+.list-page {
+    min-height: 100%;
+    background: #f8fafc;
+    padding: 2rem;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .header-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #63b3ed, #3182ce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(99, 179, 237, 0.3);
+
+            i {
+                font-size: 1.4rem;
+                color: white;
+            }
+        }
+
+        h1 {
+            font-size: 1.625rem;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 0.2rem 0;
+        }
+
+        p {
+            color: #6b7280;
+            margin: 0;
+            font-size: 0.875rem;
+        }
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+
+.table-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 24px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f0f2f5;
+    overflow: hidden;
+}
+
+.id-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #9ca3af;
+    font-family: monospace;
+}
+
+.user-name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    color: #111827;
+
+    i {
+        font-size: 0.8rem;
+        color: #d1d5db;
+    }
+}
+
+.total-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #059669;
+}
+
+.items-count {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.date-value {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 3rem;
+
+    i {
+        font-size: 2.5rem;
+        color: #e5e7eb;
+    }
+
+    span {
+        font-size: 1rem;
+        color: #9ca3af;
+        font-weight: 500;
+    }
+}

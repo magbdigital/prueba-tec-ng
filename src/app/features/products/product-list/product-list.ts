@@ -2,7 +2,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ProductService } from '../../../core/services/product';
-import { AuthService } from '../../../core/services/auth';
 import { Product } from '../../../shared/models/product.model';
 
 // PrimeNG
@@ -14,6 +13,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ToastModule } from 'primeng/toast';
 import { ToolbarModule } from 'primeng/toolbar';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { AuthService } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-product-list',
@@ -111,7 +111,4 @@ export class ProductListComponent implements OnInit {
     return 'danger';
   }
 
-  logout(): void {
-    this.authService.logout();
-  }
 }

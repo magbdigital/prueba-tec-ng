@@ -1,0 +1,153 @@
+<div class="form-page">
+  <p-toast />
+
+  <div class="form-header">
+    <p-button
+      icon="pi pi-arrow-left"
+      [text]="true"
+      severity="secondary"
+      (onClick)="goBack()"
+      styleClass="back-btn"
+    />
+    <div class="header-text">
+      <h1>{{ isEdit ? 'Editar Usuario' : 'Nuevo Usuario' }}</h1>
+      <p>{{ isEdit ? 'Modifica los datos del usuario' : 'Completa el formulario para registrar un nuevo usuario' }}</p>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <div class="form-card">
+
+      @if (loading) {
+        <div class="loading-state">
+          <i class="pi pi-spin pi-spinner"></i>
+          <span>Cargando usuario...</span>
+        </div>
+      } @else {
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+          <!-- Sección: Datos de acceso -->
+          <div class="form-section">
+            <div class="section-label">
+              <i class="pi pi-user"></i>
+              Datos de acceso
+            </div>
+
+            <div class="field-group">
+              <label for="username">Nombre de usuario</label>
+              <input
+                pInputText
+                id="username"
+                formControlName="username"
+                placeholder="Ej: jdoe"
+                [ngClass]="{'p-invalid': form.get('username')?.invalid && form.get('username')?.touched}"
+              />
+              @if (form.get('username')?.invalid && form.get('username')?.touched) {
+                <small class="field-error">
+                  <i class="pi pi-exclamation-circle"></i>
+                  {{ form.get('username')?.errors?.['required'] ? 'El usuario es requerido' : 'Mínimo 4 caracteres' }}
+                </small>
+              }
+            </div>
+
+            <div class="field-group">
+              <label for="password">Contraseña {{ isEdit ? '(dejar vacío para no cambiar)' : '' }}</label>
+              <p-password
+                id="password"
+                formControlName="password"
+                placeholder="Mínimo 8 caracteres"
+                [feedback]="true"
+                [toggleMask]="true"
+                styleClass="w-full"
+                inputStyleClass="w-full"
+                [ngClass]="{'p-invalid': form.get('password')?.invalid && form.get('password')?.touched}"
+              />
+              @if (form.get('password')?.invalid && form.get('password')?.touched) {
+                <small class="field-error">
+                  <i class="pi pi-exclamation-circle"></i>
+                  La contraseña debe tener al menos 8 caracteres
+                </small>
+              }
+            </div>
+          </div>
+
+          <!-- Sección: Información personal -->
+          <div class="form-section">
+            <div class="section-label">
+              <i class="pi pi-envelope"></i>
+              Información personal
+            </div>
+
+            <div class="field-group">
+              <label for="email">Correo electrónico</label>
+              <input
+                pInputText
+                id="email"
+                formControlName="email"
+                placeholder="Ej: usuario@empresa.com"
+                [ngClass]="{'p-invalid': form.get('email')?.invalid && form.get('email')?.touched}"
+              />
+              @if (form.get('email')?.invalid && form.get('email')?.touched) {
+                <small class="field-error">
+                  <i class="pi pi-exclamation-circle"></i>
+                  {{ form.get('email')?.errors?.['required'] ? 'El email es requerido' : 'Formato de email inválido' }}
+                </small>
+              }
+            </div>
+          </div>
+
+          <!-- Sección: Rol y permisos -->
+          <div class="form-section">
+            <div class="section-label">
+              <i class="pi pi-shield"></i>
+              Rol y permisos
+            </div>
+
+            <div class="field-group">
+              <label for="role">Rol del usuario</label>
+              <p-select
+                id="role"
+                formControlName="role"
+                [options]="roles"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Selecciona un rol"
+                styleClass="w-full"
+                [ngClass]="{'p-invalid': form.get('role')?.invalid && form.get('role')?.touched}"
+              />
+              @if (form.get('role')?.invalid && form.get('role')?.touched) {
+                <small class="field-error">
+                  <i class="pi pi-exclamation-circle"></i>
+                  El rol es requerido
+                </small>
+              }
+            </div>
+          </div>
+
+          <!-- Acciones del formulario -->
+          <div class="form-actions">
+            <p-button
+              label="Cancelar"
+              icon="pi pi-times"
+              severity="secondary"
+              [outlined]="true"
+              type="button"
+              (onClick)="goBack()"
+            />
+            <p-button
+              [label]="isEdit ? 'Guardar cambios' : 'Crear usuario'"
+              [icon]="isEdit ? 'pi pi-check' : 'pi pi-plus'"
+              type="submit"
+              [loading]="submitting"
+              [disabled]="form.invalid"
+              styleClass="submit-btn"
+            />
+          </div>
+
+        </form>
+      }
+
+    </div>
+  </div>
+</div>

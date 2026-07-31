@@ -1,0 +1,90 @@
+<div class="form-page">
+    <p-toast />
+
+    <div class="form-header">
+        <p-button icon="pi pi-arrow-left" [text]="true" severity="secondary" (onClick)="goBack()" />
+        <div class="header-text">
+            <h1>Nueva Venta</h1>
+            <p>Busca productos y agrégalos a la venta</p>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="form-card">
+
+            <!-- Buscador + cantidad + agregar -->
+            <div class="add-item-row">
+                <div class="field-group product-search">
+                    <label>Producto</label>
+                    <p-autoComplete [(ngModel)]="selectedProduct" [suggestions]="filteredProducts"
+                        (completeMethod)="searchProduct($event)" optionLabel="nombre" placeholder="Buscar producto..."
+                        [dropdown]="true" styleClass="w-full">
+                        <ng-template let-product pTemplate="item">
+                            <div class="product-option">
+                                <span>{{ product.nombre }}</span>
+                                <span class="option-price">{{ product.precio | currency:'USD' }}</span>
+                            </div>
+                        </ng-template>
+                    </p-autoComplete>
+                </div>
+
+                <div class="field-group quantity-field">
+                    <label>Cantidad</label>
+                    <p-inputNumber [(ngModel)]="selectedQuantity" [min]="1" [showButtons]="true" styleClass="w-full" />
+                </div>
+
+                <p-button label="Agregar" icon="pi pi-plus" (onClick)="addToCart()" styleClass="add-btn" />
+            </div>
+
+            <!-- Tabla del carrito -->
+            <div class="cart-section">
+                <p-table [value]="cartItems" [tableStyle]="{ 'min-width': '100%' }" styleClass="p-datatable-sm">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Producto</th>
+                            <th style="width: 100px">Cantidad</th>
+                            <th style="width: 120px">Precio unit.</th>
+                            <th style="width: 120px">Subtotal</th>
+                            <th style="width: 60px"></th>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-item>
+                        <tr>
+                            <td>{{ item.product.nombre }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.product.precio | currency:'USD' }}</td>
+                            <td>{{ (item.product.precio * item.quantity) | currency:'USD' }}</td>
+                            <td>
+                                <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                                    (onClick)="removeFromCart(item)" />
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-cart">
+                                    <i class="pi pi-shopping-cart"></i>
+                                    <span>Aún no has agregado productos</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+
+            <!-- Total + submit -->
+            <div class="form-footer">
+                <div class="total-display">
+                    <span>Total</span>
+                    <strong>{{ total | currency:'USD' }}</strong>
+                </div>
+                <p-button label="Crear venta" icon="pi pi-check" [loading]="submitting"
+                    [disabled]="cartItems.length === 0" (onClick)="onSubmit()" styleClass="submit-btn" />
+            </div>
+
+        </div>
+    </div>
+</div>

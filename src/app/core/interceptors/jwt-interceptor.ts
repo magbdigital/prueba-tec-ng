@@ -7,12 +7,18 @@ import { AuthService } from '../services/auth';
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
-  const token = authService.getToken();
 
-  if (token) {
-    req = req.clone({
-      setHeaders: { Authorization: `Bearer ${token}` }
-    });
+  // Rutas que NO necesitan token
+  const publicRoutes = ['/auth/login'];
+  const isPublicRoute = publicRoutes.some(route => req.url.includes(route));
+
+  if (!isPublicRoute) {
+    const token = authService.getToken();
+    if (token) {
+      req = req.clone({
+        setHeaders: { Authorization: `Bearer ${token}` }
+      });
+    }
   }
 
   return next(req).pipe(

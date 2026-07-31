@@ -1,0 +1,112 @@
+.form-page {
+    min-height: 100%;
+    background: #f8fafc;
+    padding: 2rem;
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+    }
+
+    p {
+        color: #6b7280;
+        font-size: 0.875rem;
+        margin: 0;
+    }
+}
+
+.form-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f0f2f5;
+    padding: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.add-item-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f0f2f5;
+
+    .product-search {
+        flex: 1;
+    }
+
+    .quantity-field {
+        width: 140px;
+    }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+    }
+}
+
+.product-option {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    .option-price {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+}
+
+.empty-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    color: #9ca3af;
+
+    i {
+        font-size: 2rem;
+    }
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f0f2f5;
+
+    .total-display {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+
+        span {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        strong {
+            font-size: 1.4rem;
+            color: #111827;
+        }
+    }
+}

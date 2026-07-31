@@ -1,0 +1,70 @@
+<div class="app-layout">
+  <!-- Barra Lateral (Sidebar) -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">
+        <i class="pi pi-box"></i>
+      </div>
+      <span class="logo-text">ProductHub</span>
+    </div>
+
+    <!-- Menú de Navegación -->
+    <nav class="sidebar-nav">
+      <a
+        routerLink="/products"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+        <i class="pi pi-box"></i>
+        <span>Productos</span>
+      </a>
+
+      <a
+        routerLink="/sales"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+        <i class="pi pi-shopping-cart"></i>
+        <span>Ventas</span>
+      </a>
+
+      <a
+        routerLink="/users"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+        <i class="pi pi-users"></i>
+        <span>Usuarios</span>
+      </a>
+    </nav>
+
+    <!-- Footer del Sidebar -->
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="pi pi-user"></i>
+        </div>
+        <div class="user-details">
+          <span class="user-name">Administrador</span>
+          <span class="user-role">Soporte</span>
+        </div>
+      </div>
+      <p-button
+        icon="pi pi-sign-out"
+        [text]="true"
+        severity="danger"
+        pTooltip="Cerrar sesión"
+        tooltipPosition="right"
+        (onClick)="logout()"
+        styleClass="logout-btn"
+      />
+    </div>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="main-content">
+    <div class="content-wrapper">
+      <router-outlet />
+    </div>
+  </main>
+</div>

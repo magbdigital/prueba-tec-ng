@@ -1,0 +1,178 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #f8fafc;
+}
+
+// Barra Lateral (Sidebar)
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+  z-index: 10;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.01);
+
+  // Cabecera del Sidebar
+  .sidebar-header {
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid #f8fafc;
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #63b3ed, #9a75ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      i {
+        font-size: 1.1rem;
+        color: #ffffff;
+      }
+    }
+
+    .logo-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+  }
+
+  // Lista de Navegación
+  .sidebar-nav {
+    flex: 1;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      color: #64748b;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+
+      i {
+        font-size: 1.2rem;
+        transition: transform 0.2s ease;
+      }
+
+      &:hover {
+        background-color: #f8fafc;
+        color: #0f172a;
+
+        i {
+          transform: translateX(2px);
+        }
+      }
+
+      // Enlace Activo
+      &.active {
+        background: linear-gradient(135deg, rgba(99, 179, 237, 0.08), rgba(154, 117, 234, 0.08));
+        color: #6366f1;
+        font-weight: 600;
+
+        i {
+          color: #6366f1;
+        }
+      }
+    }
+  }
+
+  // Footer del Sidebar
+  .sidebar-footer {
+    padding: 1.25rem 1rem;
+    border-top: 1px solid #f0f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow: hidden;
+
+      .user-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        i {
+          font-size: 1.1rem;
+          color: #64748b;
+        }
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        .user-name {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #0f172a;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
+        }
+
+        .user-role {
+          font-size: 0.75rem;
+          color: #94a3b8;
+        }
+      }
+    }
+
+    ::ng-deep .logout-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0 !important;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #fef2f2 !important;
+      }
+    }
+  }
+}
+
+// Contenido Principal
+.main-content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+
+  .content-wrapper {
+    flex: 1;
+    width: 100%;
+    // Evitar desbordes innecesarios
+    position: relative;
+  }
+}
